@@ -1,6 +1,5 @@
-#Expense Tracker - Installment 4: The tracker makes decisions
-#Author: Jhemarie Fhae L. Pamittan
-#Displays the landing page, collects two expense amounts, calculates the total, tax, and average, and then presents the final summary.
+# Expense Tracker - Installment 5: Menu Comes Alive
+# Author: Jhemarie Fhae L. Pamittan
 
 print("\n" + "=" * 40)
 print("\t\tEXPENSE TRACKER")
@@ -29,60 +28,46 @@ while True:
     if choice == "1":
         amount = float(input("Amount? "))
 
-#amount1
-if amount1 >200:
-    print("Huge expense - are you sure?")
-elif amount1 >100:
-    print("Big expense.")
-elif amount1 >50:
-    print("Moderate.")
-else:
-    print("Small expense.")
-subtotal = amount1
+        subtotal += amount
+        count += 1
 
-#amount2
-item2 = input("Second expense? ")
-amount2 = float(input("Amount? "))
+        if amount > 200:
+            print("  Huge expense - are you sure?")
+        elif amount > 100:
+            print("  Big expense.")
+        elif amount > 50:
+            print("  Moderate expense.")
+        else:
+            print("  Small expense.")
 
-#amount2
-if amount2 >200:
-    print("Huge expense - are you sure?")
-elif amount2 >100:
-    print("Big expense.")
-elif amount2 >50:
-    print("Moderate.")
-else:
-    print("Small expense.")
-subtotal += amount2
+    elif choice == "2":
+        print("Coming soon: the tracker can't remember each item yet.")
 
-#both expenses
-if amount1 > 100 and amount2 > 100:
-    print("two big expenses in a row - slow down!")
-tax_percent = float(input("Tax rate %? "))
-budget = float(input("Your Budget? "))
+    elif choice == "3":
+        tax = subtotal * (tax_percent / 100)
+        total = subtotal + tax
+        left = budget - total
+        over_budget = total > budget
 
-average = subtotal / 2
-tax = subtotal * (tax_percent / 100)
-total = subtotal + tax
-amount = budget - total
+        print(f"  Expenses:     {count}")
+        print(f"  Subtotal:     ${subtotal:.2f}")
+        print(f"  Tax ({tax_percent}%):  ${tax:.2f}")
+        print(f"  Grand total:  ${total:.2f}")
 
-print("\n"+"-" * 40)
-print("SUMMARY")
-print(f"\t- {item1}: \t${amount1}")
-print(f"\t- {item2}: \t${amount2}")
-print(f"Subtotal: \t\t${subtotal}")
-print(f"Average: \t\t${average}")
-print(f"Tax ({tax_percent}%): \t\t${tax}")
-print(f"Grand Total: \t\t${total}")
+        if over_budget:
+            print(f"  Over budget by ${total - budget:.2f}!")
+        elif total >= budget * 0.90:
+            print(f"  Careful: only ${left:.2f} left.")
+        else:
+            print(f"  Within budget. ${left:.2f} left.")
 
-#grand total
-if total > budget:
-    print(f"Over budget by ${amount}!")
-if total >= (0.9 * budget):
-    print(f"Careful: only ${amount} left.")
-else:
-    print(f"Within budget. ${amount} left.")
+    elif choice == "4":
+        print(f"Goodbye, {name}!")
+        break
+
+    else:
+        print("Please choose 1, 2, 3, or 4.")
 
 print("-" * 40)
-print("Made by: Jhemarie Fhae L. Pamittan | Installment 4")
+print("Made by: Jhemarie Fhae L. Pamittan | Installment 5")
 print("=" * 40)
