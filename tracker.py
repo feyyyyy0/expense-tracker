@@ -1,27 +1,33 @@
-
-#Expense Tracker - Installment 3: The tracker Does Math
-
-#Expense Tracker - Installment 4: Tracker makes decisions
-
+#Expense Tracker - Installment 4: The tracker makes decisions
 #Author: Jhemarie Fhae L. Pamittan
 #Displays the landing page, collects two expense amounts, calculates the total, tax, and average, and then presents the final summary.
 
-print("="* 40)
+print("\n" + "=" * 40)
 print("\t\tEXPENSE TRACKER")
 print("\tKnow where your money goes.")
-print("="* 40)
+print("=" * 40)
+
+name = input("Enter your name: ")
+tax_percent = float(input("Enter tax percent: "))
+budget = float(input("Enter your budget: "))
+print(f"Welcome, {name}!")
 
 print("\nMAIN MENU")
-print("\t[1] Add an expense\t\t(coming soon)")
-print("\t[2] View all expenses\t\t(coming soon)")
-print("\t[3] Show total spent\t\t(coming soon)")
-print("\t[4] Exit\t\t\t(coming soon)\n")
+print("\t[1] Add an expense")
+print("\t[2] View all expenses (coming soon)")
+print("\t[3] Show total spent")
+print("\t[4] Exit")
 
-name = input("What's your name? ") 
-print(f"welcome, {name}! Let's log two expenses.")
-#amount1
-item1 = input("\nFirst expense? ")
-amount1 = float(input("Amount? "))
+# Variables
+subtotal = 0
+count = 0
+
+while True:
+
+    choice = input("Choose 1-4: ")
+
+    if choice == "1":
+        amount = float(input("Amount? "))
 
 #amount1
 if amount1 >200:
@@ -52,7 +58,6 @@ subtotal += amount2
 #both expenses
 if amount1 > 100 and amount2 > 100:
     print("two big expenses in a row - slow down!")
-
 tax_percent = float(input("Tax rate %? "))
 budget = float(input("Your Budget? "))
 
@@ -63,8 +68,8 @@ amount = budget - total
 
 print("\n"+"-" * 40)
 print("SUMMARY")
-print(f"\t- {item1}   - \t${amount1}")
-print(f"\t- {item2}    - \t${amount2}")
+print(f"\t- {item1}: \t${amount1}")
+print(f"\t- {item2}: \t${amount2}")
 print(f"Subtotal: \t\t${subtotal}")
 print(f"Average: \t\t${average}")
 print(f"Tax ({tax_percent}%): \t\t${tax}")
@@ -79,5 +84,5 @@ else:
     print(f"Within budget. ${amount} left.")
 
 print("-" * 40)
-print("Made by: Jhemarie Fhae L. Pamittan | Installment 3")
+print("Made by: Jhemarie Fhae L. Pamittan | Installment 4")
 print("=" * 40)
